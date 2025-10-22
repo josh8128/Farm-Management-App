@@ -1,0 +1,50 @@
+﻿@page
+@model TSEProject.Pages.ViewFieldsModel
+@{
+    ViewData["Title"] = "View Fields";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ViewFields.css" />
+}
+
+<h2>All Fields</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Location or fieldname</th>
+            <th>Crop</th>
+            <th>Map</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var field in Model.Fields)
+        {
+            <tr>
+                <td>@field.Location</td>
+                <td>
+                    @if (field.Crop != null)
+                    {
+                        <a asp-page="/CropDetails" asp-route-id="@field.CropId" class="btn-link">
+                            @field.Crop.CropName
+                        </a>
+                    }
+                    else
+                    {
+                        <span>None</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="/MapView" asp-route-id="@field.FieldId" class="btn-secondary">View on Map</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-page="/@(HttpContext.Session.GetString("IsAdmin") == "True" ? "ManagerDashboard" : "WorkerDashboard")">
+        ← Back to Dashboard
+    </a>
+</p>

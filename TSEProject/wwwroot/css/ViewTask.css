@@ -1,0 +1,85 @@
+﻿/* General table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #f8f9fa;
+}
+
+/* Styling for task rows */
+tbody tr {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Styling for each task box (card) */
+tbody td {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+tbody td:hover {
+    background-color: #f1f1f1;
+}
+
+/* Button styling */
+button {
+    background-color: #4acddf;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    button:hover {
+        background-color: #4543dc;
+    }
+
+/* Center heading */
+h2 {
+    text-align: center;
+}
+
+/* Back to Dashboard link styling */
+p {
+    text-align: center;
+}
+
+p a {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #4acddf;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 30px;
+    border-radius: 50px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+p a:hover {
+    background-color: #4543dc;
+}
+

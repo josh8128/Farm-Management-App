@@ -1,0 +1,95 @@
+﻿@* @page
+@model TSEProject.Pages.ViewTasksModel
+@{
+    ViewData["Title"] = "View Tasks";
+}
+
+<h2>View Tasks</h2>
+
+<p>
+    Logged in as: @HttpContext.Session.GetString("Username")
+    (@(HttpContext.Session.GetString("IsAdmin") == "True" ? "Manager" : "Worker"))
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Field</th>
+            <th>Worker</th>
+            <th>Created</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model.FarmTasks)
+        {
+            <tr>
+                <td>@task.TaskName</td>
+                <td>@task.Status</td>
+                <td>@task.Field?.Location</td>
+                <td>@task.Worker?.FirstName @task.Worker?.LastName</td>
+                <td>@task.CreatedAt.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+ *@
+@page
+@model TSEProject.Pages.ViewTasksModel
+@{
+    ViewData["Title"] = "View Tasks";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ViewTask.css" />
+}
+
+<h2>View Tasks</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Field</th>
+            <th>Worker</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model.FarmTasks)
+        {
+            <tr>
+                <td>@task.TaskName</td>
+                <td>@task.Status</td>
+                <td>@task.Field?.Location</td>
+                <td>@task.Worker?.FirstName @task.Worker?.LastName</td>
+                <td>@task.DueDate?.ToShortDateString()</td>
+                <td>
+                    @if (HttpContext.Session.GetString("IsAdmin") == "True")
+                    {
+                        <a asp-page="/EditTask" asp-route-id="@task.TaskId">Edit</a>
+                        <form method="post" asp-page-handler="Complete" asp-route-id="@task.TaskId" style="display:inline">
+                            <button type="submit">Task Completed</button>
+                        </form>
+                    }
+                    else if (HttpContext.Session.GetInt32("WorkerId") == task.WorkerId)
+                    {
+                        <form method="post" asp-page-handler="Complete" asp-route-id="@task.TaskId" style="display:inline">
+                            <button type="submit">Task Completed</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-page="/@(HttpContext.Session.GetString("IsAdmin") == "True" ? "ManagerDashboard" : "WorkerDashboard")">
+        ← Back to Dashboard
+    </a>
+</p>
+

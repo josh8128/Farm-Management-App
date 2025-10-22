@@ -1,0 +1,49 @@
+﻿@page
+@model TSEProject.Pages.CreateFieldModel
+@{
+    ViewData["Title"] = "Create New Field";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/CreateFields.css" />
+}
+
+<h2>Create New Field</h2>
+
+<form method="post">
+    <div>
+        <label>Location</label>
+        <input asp-for="Field.Location" required />
+    </div>
+
+    <div>
+        <label>Latitude</label>
+        <input asp-for="Field.Latitude" type="number" step="any" required />
+    </div>
+
+    <div>
+        <label>Longitude</label>
+        <input asp-for="Field.Longitude" type="number" step="any" required />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <textarea asp-for="Field.Description"></textarea>
+    </div>
+
+    <div>
+        <label>Crop</label>
+        <select asp-for="Field.CropId">
+            <option value="">-- No Crop --</option>
+            @foreach (var crop in Model.Crops)
+            {
+                <option value="@crop.CropId">@crop.CropName</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit">Create Field</button>
+</form>
+
+<p>
+    <a asp-page="/ManagerDashboard">← Back to Dashboard</a>
+</p>

@@ -1,0 +1,29 @@
+﻿@page
+@model TSEProject.Pages.WorkerDashboardModel
+@{
+    ViewData["Title"] = "Worker Dashboard";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/WorkerDash.css" />
+}
+
+
+<h2>Worker Dashboard</h2>
+
+<div class="container">
+    <header>
+        <p>
+            Welcome, @HttpContext.Session.GetString("Username") (Worker)
+        </p>
+    </header>
+
+    <div class="button-container">
+        <ul>
+            <li><a asp-page="/ViewTasks">View My Tasks</a></li>
+            <li><a asp-page="/ViewFields">View Fields</a></li>
+        </ul>
+
+    </div>
+</div>
+
+

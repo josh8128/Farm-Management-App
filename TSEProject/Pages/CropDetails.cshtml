@@ -1,0 +1,35 @@
+﻿@page "{id:int}"
+@model TSEProject.Pages.CropDetailsModel
+@{
+    ViewData["Title"] = "Crop Details";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/CropDetails.css" />
+}
+
+<div class="container">
+    <h2 class="crop-details-header">Crop Details</h2>
+
+    @if (Model.Crop != null)
+    {
+        <div class="crop-details-content">
+            <ul>
+                <li><strong>Name:</strong> @Model.Crop.CropName</li>
+                <li><strong>Water Frequency:</strong> Every @Model.Crop.WaterFrequency days</li>
+                <li><strong>Replantable:</strong> @(Model.Crop.IsReplantable ? "Yes" : "No")</li>
+                <li><strong>Growth Duration:</strong> @Model.Crop.GrowthDuration days</li>
+                <li><strong>Harvest Duration:</strong> @Model.Crop.HarvestDuration days</li>
+                <li><strong>Description:</strong> @Model.Crop.Description</li>
+            </ul>
+        </div>
+    }
+    else
+    {
+        <p>Crop not found.</p>
+    }
+
+    <div class="back-to-fields">
+        <button class="btn btn-primary" onclick="window.location.href='@Url.Page("/ViewFields")'">← Back to Fields</button>
+    </div>
+</div>

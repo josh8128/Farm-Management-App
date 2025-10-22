@@ -1,0 +1,68 @@
+﻿@page
+@model TSEProject.Pages.CreateTaskModel
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/CreateTask.css" />
+}
+
+<div class="container">
+    <h2>Create New Task</h2>
+
+    <div class="form-container">
+        <form method="post">
+            <div>
+                <label>Task Name</label>
+                <input asp-for="FarmTask.TaskName" />
+            </div>
+
+            <div>
+                <label>Description</label>
+                <textarea asp-for="FarmTask.TaskDescription"></textarea>
+            </div>
+
+            <div>
+                <label>Field</label>
+                <select asp-for="FarmTask.FieldId">
+                    <option value="">-- Select a Field --</option>
+                    @foreach (var field in Model.Fields)
+                    {
+                        <option value="@field.FieldId">@field.Location</option>
+                    }
+                </select>
+            </div>
+
+            <div>
+                <button type="submit" name="load" value="true">Load Eligible Workers</button>
+            </div>
+
+            @if (Model.Workers != null && Model.Workers.Count > 0)
+            {
+                <div>
+                    <label>Worker</label>
+                    <select asp-for="FarmTask.WorkerId">
+                        @foreach (var worker in Model.Workers)
+                        {
+                            <option value="@worker.WorkerId">@worker.FirstName @worker.LastName</option>
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label>Due Date</label>
+                    <input asp-for="FarmTask.DueDate" type="date" />
+                </div>
+
+                <button type="submit">Create Task</button>
+            }
+        </form>
+    </div>
+
+    <p>
+        <a asp-page="/@(HttpContext.Session.GetString("IsAdmin") == "True" ? "ManagerDashboard" : "WorkerDashboard")">
+            ← Back to Dashboard
+        </a>
+    </p>
+</div>

@@ -1,0 +1,53 @@
+﻿/* Styling for the container to center content */
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.crop-details-header {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+/* Crop details styling */
+.crop-details-content {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+    .crop-details-content li {
+        font-size: 16px;
+        margin: 8px 0;
+        color: #333;
+    }
+
+/* Button styling for Back to Fields */
+.back-to-fields {
+    text-align: center;
+    margin-top: 20px;
+}
+
+    .back-to-fields .btn {
+        background-color: #4acddf;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        .back-to-fields .btn:hover {
+            background-color: #4543dc;
+        }
+
+        .back-to-fields .btn:focus {
+            outline: none;
+        }

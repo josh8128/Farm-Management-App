@@ -1,0 +1,41 @@
+﻿@page
+@model TSEProject.Pages.LoginModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login";
+}
+
+<link rel="stylesheet" href="~/css/Style.css" asp-append-version="true" />
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+<link rel="icon" type="image/png" href="~/favicon_cow.png" />
+
+@* 
+<a href="Admin_Login.html">
+    <button class="admin-button">Admin Login</button>
+</a> *@
+
+<!-- Main login form -->
+<div class="wrapper">
+    <form method="post">
+        <h1><b>Login</b></h1>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div style="color: red; text-align: center; margin-bottom: 10px;">
+                @Model.ErrorMessage
+            </div>
+        }
+
+        <div class="input-box">
+            <input asp-for="Username" placeholder="Username" required />
+            <i class='bx bxs-user'></i>
+        </div>
+
+        <div class="input-box">
+            <input asp-for="Password" type="password" placeholder="Password" required />
+            <i class='bx bxs-lock-alt'></i>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+    </form>
+</div>

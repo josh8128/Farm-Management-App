@@ -1,0 +1,30 @@
+﻿@page
+@model TSEProject.Pages.CreateCropModel
+@{
+    ViewData["Title"] = "Add New Crop";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/CreateCrop.css" />
+}
+
+<h2>Add New Crop</h2>
+
+<form method="post">
+    <div><label>Crop Name</label> <input asp-for="Crop.CropName" required /></div>
+    <div><label>Water Frequency (days)</label> <input asp-for="Crop.WaterFrequency" type="number" required /></div>
+
+    <div class="checkbox-group">
+        <label class="checkbox-label">
+            <input asp-for="Crop.IsReplantable" type="checkbox" />
+            Is Replantable
+        </label>
+    </div>
+
+    <div><label>Growth Duration (days)</label> <input asp-for="Crop.GrowthDuration" type="number" required /></div>
+    <div><label>Harvest Duration (days)</label> <input asp-for="Crop.HarvestDuration" type="number" required /></div>
+    <div><label>Description</label> <textarea asp-for="Crop.Description"></textarea></div>
+
+    <button type="submit">Add Crop</button>
+</form>
+
+<p><a asp-page="/ManagerDashboard">← Back to Dashboard</a></p>

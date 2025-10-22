@@ -1,0 +1,49 @@
+﻿@page
+@model TSEProject.Pages.FieldAssignmentsModel
+@{
+    ViewData["Title"] = "Field Assignments";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/FieldAssignments.css" />
+}
+
+<h2>Workers Assigned to Each Field</h2>
+
+@foreach (var field in Model.Fields)
+{
+    <div class="field-container">
+        <h4>@field.Location (ID: @field.FieldId)</h4>
+        <table class="worker-table">
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Username</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (field.WorkerFields.Any())
+                {
+                    foreach (var wf in field.WorkerFields)
+                    {
+                        <tr>
+                            <td>@wf.Worker.FirstName</td>
+                            <td>@wf.Worker.LastName</td>
+                            <td>@wf.Worker.Username</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="no-workers">No workers assigned</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<p>
+    <a asp-page="/@(HttpContext.Session.GetString("IsAdmin") == "True" ? "ManagerDashboard" : "WorkerDashboard")">← Back to Dashboard</a>
+</p>

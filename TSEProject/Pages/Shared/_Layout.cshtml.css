@@ -1,0 +1,49 @@
+﻿/* General Styles for Navbar */
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box; /* Global box-sizing for consistency */
+}
+
+/* Navbar Styles */
+.navbar {
+    padding: 0.5rem;
+    background-color: #ADD8E6; /* Light blue background */
+    display: flex;
+    justify-content: center; /* Center the content */
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black; /* Matches the dark text in the image */
+    padding: 0.5rem 1rem;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0 0.5rem; /* Space between items */
+}
+
+.nav-link {
+    text-decoration: none; /* Remove underline on links */
+    display: inline-block; /* Inline-block to fit content */
+    padding: 10px 20px; /* Padding for the buttons */
+    text-align: center; /* Center the button text */
+    background-color: #28a745; /* Green background from .btn */
+    color: white; /* White text color */
+    font-size: 16px; /* Font size */
+    border-radius: 5px; /* Rounded corners */
+    transition: background-color 0.3s ease; /* Smooth hover effect */
+}
+
+    .nav-link:hover {
+        background-color: #218838; /* Darker green on hover, matching .btn:hover */
+    }

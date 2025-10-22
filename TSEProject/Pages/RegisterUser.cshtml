@@ -1,0 +1,32 @@
+﻿@page
+@model TSEProject.Pages.RegisterUserModel
+@{
+    ViewData["Title"] = "Register New User";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/RegisterUser.css" />
+}
+
+<h2>Register New User</h2>
+
+<form method="post">
+    <div><label>First Name</label> <input asp-for="Worker.FirstName" required /></div>
+    <div><label>Last Name</label> <input asp-for="Worker.LastName" required /></div>
+    <div><label>Email</label> <input asp-for="Worker.Email" type="email" required /></div>
+    <div><label>Phone Number</label> <input asp-for="Worker.PhoneNumber" required /></div>
+    <div><label>Username</label> <input asp-for="Worker.Username" required /></div>
+    <div><label>Password</label> <input asp-for="Worker.Password" type="password" required /></div>
+    <div><label>Additional Info</label> <textarea asp-for="Worker.Info"></textarea></div>
+
+    <div>
+        <label>Role</label>
+        <select asp-for="Worker.IsAdmin">
+            <option value="false">Worker</option>
+            <option value="true">Manager</option>
+        </select>
+    </div>
+
+    <button type="submit">Register User</button>
+</form>
+
+<p><a asp-page="/ManagerDashboard">← Back to Dashboard</a></p>

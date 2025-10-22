@@ -1,0 +1,60 @@
+﻿
+/*Center header*/
+h2{
+    text-align: center;
+}
+
+.field-container {
+    margin-bottom: 30px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.worker-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+    .worker-table th,
+    .worker-table td {
+        border: 1px solid #ccc;
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    .worker-table th {
+        background-color: #eaeaea;
+        font-weight: bold;
+    }
+
+.no-workers {
+    text-align: center;
+    font-style: italic;
+    color: #777;
+}
+
+/* makes Back to dashbaord link into a pill shaped button and blue */
+p {
+    text-align: center;
+}
+
+    p a {
+        display: inline-block;
+        margin-top: 20px;
+        background-color: #4acddf;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 10px 30px;
+        border-radius: 50px;
+        text-align: center;
+        transition: background-color 0.3s ease;
+        cursor: pointer;
+    }
+
+        p a:hover {
+            background-color: #4543dc;
+        }

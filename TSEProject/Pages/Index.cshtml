@@ -1,0 +1,100 @@
+﻿@page
+@model TSEProject.Pages.IndexModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Welcome to Farm Management";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <!-- Link to CSS and other assets -->
+    <link rel="stylesheet" href="~/css/Page1Style.css"> <!-- Corrected path for CSS -->
+    <link rel="icon" type="image/png" href="~/favicon_cow.png"> <!-- Corrected path for Favicon -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/assets/css/style.css"> <!-- Corrected path for assets CSS -->
+</head>
+<body>
+    <header class="header">
+        <div class="brand-box">
+            <span class="brand">TSE GROUP 27</span>
+        </div>
+
+        <div class="text-box">
+            <h1 class="heading-primary">
+                <span class="heading-primary-main">Manage Your Farm Today</span>
+                <span class="heading-primary-sub">Join our growing community of farmers</span>
+            </h1>
+            <a href="@Url.Page("/Login")" class="btn btn-white btn-animated">Login To Discover More</a>
+        </div>
+    </header>
+
+    <!-- Step 1 to Step 3 Section -->
+    <div class="row">
+        <div class="column">
+            <p class="caption" style="padding-left: 150px;"><b>STEP 1 Plan</b></p>
+            <img src="~/images/Farm_map.jpg" alt="Farm" style="width:100%"> <!-- Corrected path for images -->
+        </div>
+        <div class="column">
+            <p class="caption" style="padding-left: 150px;"><b>STEP 2 Prepare</b></p>
+            <img src="~/images/Laptop.png" alt="Laptop" style="width:100%"> <!-- Corrected path for images -->
+        </div>
+        <div class="column">
+            <p class="caption" style="padding-left: 150px;"><b>STEP 3 Implement</b></p>
+            <img src="~/images/Plant.png" alt="Plant" style="width:100%"> <!-- Corrected path for images -->
+        </div>
+    </div>
+
+    <!-- Description Section -->
+    <h4 class="centered-text">
+        Here at FarmIQ we aspire to help you get the most out of your farm.
+        Our dedicated team works around the clock to help ensure that you have the most up-to-date information on how your farm is doing. From the readiness of your crops to an estimated harvest day. Our software has it all to help you stay on top of your farming needs. <br><br>
+        By following our simple 3 step plan, we can get you set up in no time.
+    </h4>
+
+    <!-- Footer Section -->
+    <div class="footer-dark">
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3 item">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="@Url.Page("/Login")">Login</a></li>
+                            <li><a href="@Url.Page("/Register")">Register</a></li>
+                            <li><a href="@Url.Page("/Index")">Back to top</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-md-3 item">
+                        <h3>More</h3>
+                        <ul>
+                            <li><a href="@Url.Page("/TermsAndConditions")">Terms and Conditions</a></li>
+                            <li><a href="#">Our Team</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 item text">
+                        <h3>TSE GROUP 27</h3>
+                        <p>TSE Group 27 Farm IQ.</p>
+                    </div>
+                    <div class="col item social">
+                        <a href="https://www.facebook.com/"><i class="icon ion-social-facebook"></i></a>
+                        <a href="https://x.com/"><i class="icon ion-social-twitter"></i></a>
+                        <a href="https://www.snapchat.com/"><i class="icon ion-social-snapchat"></i></a>
+                        <a href="https://www.instagram.com/"><i class="icon ion-social-instagram"></i></a>
+                    </div>
+                </div>
+                <p class="copyright">Luca Catherall Davis© 2025</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

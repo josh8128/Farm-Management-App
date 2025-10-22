@@ -1,0 +1,52 @@
+﻿@page "{id:int}"
+@model TSEProject.Pages.EditTaskModel
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/CreateTask.css" />  @*This can use the CtreadTask css for edit since the table and layout is the same *@
+}
+
+<h2>Edit Task</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="FarmTask.TaskId" />
+
+    <div>
+        <label>Task Name</label>
+        <input asp-for="FarmTask.TaskName" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <textarea asp-for="FarmTask.TaskDescription"></textarea>
+    </div>
+
+    <div>
+        <label>Due Date</label>
+        <input asp-for="FarmTask.DueDate" type="date" />
+    </div>
+
+    <div>
+        <label>Field</label>
+        <select asp-for="FarmTask.FieldId">
+            @foreach (var field in Model.Fields)
+            {
+                <option value="@field.FieldId">@field.Location</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Worker</label>
+        <select asp-for="FarmTask.WorkerId">
+            @foreach (var worker in Model.Workers)
+            {
+                <option value="@worker.WorkerId">@worker.FirstName @worker.LastName</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit">Save Changes</button>
+</form>

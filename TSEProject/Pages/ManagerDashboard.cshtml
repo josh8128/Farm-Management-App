@@ -1,0 +1,31 @@
+﻿@page
+@model TSEProject.Pages.ManagerDashboardModel
+@{
+    ViewData["Title"] = "Manager Dashboard";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/ManagmentDash.css" />
+}
+
+<div class="container">
+    <header style="text-align: center;">
+        <h2>Manager Dashboard</h2>
+        <p>
+            Welcome, @HttpContext.Session.GetString("Username") (Manager)
+        </p>
+    </header>
+
+    <div class="button-container">
+        <ul>
+            <li><a class="btn" asp-page="/CreateTask">Create New Task</a></li>
+            <li><a class="btn" asp-page="/ViewTasks">View All Tasks</a></li>
+            <li><a class="btn" asp-page="/CompletedTasks">Completed Tasks</a></li>
+            <li><a class="btn" asp-page="/ViewFields">View Fields</a></li>
+            <li><a class="btn" asp-page="/AssignFields">Assign Workers to Fields</a></li>
+            <li><a class="btn" asp-page="/CreateField">Create New Field</a></li>
+            <li><a class="btn" asp-page="/RegisterUser">Register New User</a></li>
+            <li><a class="btn" asp-page="/CreateCrop">Add New Crop</a></li>
+            <li><a class="btn" asp-page="/FieldAssignments">View Worker Assignments</a></li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@page
+@model TSEProject.Pages.CompletedTasksModel
+@{
+    ViewData["Title"] = "Completed Tasks";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/ViewTask.css" /> @*This is the same deal as the edit and create task where the laout is similary so we can use the same css*@
+}
+
+<h2>Completed Tasks</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Completed By</th>
+            <th>Field</th>
+            <th>Due Date</th>
+            <th>Completed At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model.CompletedTasks)
+        {
+            <tr>
+                <td>@task.TaskName</td>
+                <td>@task.CompletedBy</td>
+                <td>@task.FieldLocation</td>
+                <td>@task.DueDate?.ToShortDateString()</td>
+                <td>@task.CompletedAt.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p><a asp-page="/ManagerDashboard">← Back to Dashboard</a></p>

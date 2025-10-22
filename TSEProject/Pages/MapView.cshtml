@@ -1,0 +1,40 @@
+﻿@page "{id:int}"
+@model TSEProject.Pages.MapViewModel
+@{
+    ViewData["Title"] = "Field Location";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/MapView.css" />
+}
+
+<h2>Location: @Model.Field.Location</h2>
+
+<div id="map" style="height: 400px; width: 100%;"></div>
+
+<p><a asp-page="/ViewFields">← Back to Fields</a></p>
+
+@section Scripts {
+    <script>
+        function initMap() {
+            var fieldLocation = {
+                lat: @Model.Field.Latitude,
+                lng: @Model.Field.Longitude
+            };
+
+            var map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 16,
+                center: fieldLocation
+            });
+
+            new google.maps.Marker({
+                position: fieldLocation,
+                map: map,
+                title: '@Model.Field.Location'
+            });
+        }
+    </script>
+
+    <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDf-1HP7Ht9my7Hua_KyPTGcfusGGPkXXE&callback=initMap">
+    </script>
+}

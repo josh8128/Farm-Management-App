@@ -1,0 +1,42 @@
+﻿.dashboard-header {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.button-container {
+    padding: 20px;
+    border: 2px solid #4acddf;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    margin: 20px auto;
+}
+
+    .button-container ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .button-container ul li {
+            margin: 0;
+        }
+
+    .button-container .btn {
+        display: block;
+        text-decoration: none;
+        color: white;
+        background-color: #4acddf;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        text-align: center;
+        margin: 10px 0;
+        transition: background-color 0.3s ease;
+        width: 200px;
+    }
+
+        .button-container .btn:hover {
+            background-color: #4543dc;
+        }
